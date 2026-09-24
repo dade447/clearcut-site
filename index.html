@@ -1,658 +1,685 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en-ZA">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>ClearCut Web — Quick, Simple, Reliable Websites for Trade Businesses</title>
-  <meta name="description" content="ClearCut Web builds professional websites for trade businesses in South Africa. Security, fencing, paving, borehole & landscaping contractors — get online fast." />
-  
-  <!-- SEO & Social Sharing Tags -->
-  <link rel="canonical" href="https://www.clearcutweb.co.za/" />
-  <meta property="og:title" content="ClearCut Web — Websites for Trade Businesses" />
-  <meta property="og:description" content="Fast, reliable, and professional websites built exclusively for trade businesses in Gauteng, South Africa. Live in 48 hours." />
-  <meta property="og:url" content="https://www.clearcutweb.co.za/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://www.clearcutweb.co.za/og-image.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ClearCut Web" />
-  <meta name="twitter:description" content="Professional websites for trade businesses in SA. Get online fast." />
-  <meta name="twitter:image" content="https://www.clearcutweb.co.za/og-image.jpg" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ClearCut Web — Websites for Trade Businesses in Gauteng</title>
+  <meta name="description" content="ClearCut Web designs and builds websites for South African trade businesses: fencing, paving, borehole, solar, security and landscaping. Live in 48 hours, from R299 a month. Based in Midrand.">
+  <meta name="theme-color" content="#0E1210">
+  <link rel="canonical" href="https://www.clearcutweb.co.za/">
 
-  <!-- Structured Data for Local Business -->
+  <meta property="og:title" content="ClearCut Web — Measure twice. Cut once.">
+  <meta property="og:description" content="Websites for trade businesses in Gauteng, planned properly and live in 48 hours. From R299 a month.">
+  <meta property="og:url" content="https://www.clearcutweb.co.za/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:image" content="https://www.clearcutweb.co.za/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClearCut Web — Measure twice. Cut once.">
+  <meta name="twitter:description" content="Websites for trade businesses in Gauteng. Live in 48 hours, from R299 a month.">
+  <meta name="twitter:image" content="https://www.clearcutweb.co.za/og-image.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/playfair.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('reduced');
+    })();
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
     "name": "ClearCut Web",
-    "image": "https://www.clearcutweb.co.za/og-image.jpg",
-    "logo": "https://www.clearcutweb.co.za/favicon.svg",
+    "slogan": "Quick, Simple, Reliable.",
     "url": "https://www.clearcutweb.co.za/",
+    "logo": "https://www.clearcutweb.co.za/favicon.svg",
+    "image": "https://www.clearcutweb.co.za/og-image.jpg",
     "telephone": "+27694890725",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Midrand",
-      "addressRegion": "Gauteng",
-      "addressCountry": "ZA"
-    },
-    "description": "ClearCut Web builds professional websites for trade businesses in South Africa. Security, fencing, paving, borehole & landscaping contractors — get online fast.",
-    "priceRange": "ZAR",
+    "email": "info@clearcutweb.co.za",
+    "address": { "@type": "PostalAddress", "addressLocality": "Midrand", "addressRegion": "Gauteng", "addressCountry": "ZA" },
+    "geo": { "@type": "GeoCoordinates", "latitude": -25.9992, "longitude": 28.1263 },
+    "areaServed": { "@type": "State", "name": "Gauteng" },
+    "description": "Websites for South African trade businesses: fencing, paving, borehole, solar, security and landscaping. Live in 48 hours.",
+    "priceRange": "R299–R799 per month",
     "openingHours": "Mo-Fr 08:00-17:00"
   }
   </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <script>
-    // Set the theme before first paint to avoid a light/dark flash
-    try { if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.classList.replace('light', 'dark'); } } catch (e) {}
-  </script>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- NAVIGATION -->
-  <nav class="fixed top-0 inset-x-0 z-50 bg-off-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
-      <a href="#" class="flex items-center space-x-3 group">
-        <svg class="w-8 h-8 text-emerald-brand transition-transform group-hover:scale-105" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 48V6h42M94 52v42H52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"/><rect x="38" y="38" width="24" height="24" fill="currentColor"/></svg>
-        <span class="text-2xl font-serif font-extrabold text-charcoal dark:text-white">ClearCut <span class="font-sans font-light text-emerald-brand ml-0.5">Web</span></span>
-      </a>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 100 100"><path d="M6 48V6h42M94 52v42H52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"/><rect x="38" y="38" width="24" height="24" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.160-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.760-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.830 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4Z"/></symbol>
+</svg>
 
-      <div class="hidden md:flex items-center space-x-8">
-        <a href="#services" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-charcoal dark:hover:text-white transition-colors">Services</a>
-        <a href="#industries" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-charcoal dark:hover:text-white transition-colors">Industries</a>
-        <a href="#portfolio" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-charcoal dark:hover:text-white transition-colors">Portfolio</a>
-        <a href="#process" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-charcoal dark:hover:text-white transition-colors">How It Works</a>
-        <a href="#pricing" class="text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-charcoal dark:hover:text-white transition-colors">Pricing</a>
-        <a href="#contact" class="px-5 py-2.5 bg-charcoal dark:bg-emerald-brand text-white dark:text-charcoal text-sm font-semibold rounded-lg shadow-md hover:bg-emerald-brand dark:hover:bg-emerald-brand/80 transition-all">Get Started</a>
-        <button id="themeToggle" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors outline-none" aria-label="Toggle Dark Mode">
-          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
-          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
-        </button>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fixed layer: drawing-sheet corners, cursor, nav, menu, title block -->
+<div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"></div>
+  <div class="cursor__dot"></div>
+  <span class="cursor__label"></span>
+  <span class="cursor__xy"></span>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ClearCut Web, back to top">
+    <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand__word">ClearCut<span>Web</span></span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#spec"><sup>03</sup>Services</a>
+    <a href="#programme"><sup>04</sup>Process</a>
+    <a href="#trades"><sup>05</sup>Trades</a>
+    <a href="#work"><sup>06</sup>Work</a>
+    <a href="#quote"><sup>07</sup>Pricing</a>
+  </nav>
+  <a class="btn btn--solid btn--sm nav__cta" href="#contact" data-magnetic><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">Get a quote</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__menu-label">Menu</span><span class="nav__menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu__inner">
+    <p class="menu__head mono"><span>Drawing register</span><span>DRG CCW-001</span></p>
+    <ol class="menu__list">
+      <li><a href="#top"><span class="mono">01</span>Site survey</a></li>
+      <li><a href="#brief"><span class="mono">02</span>The brief</a></li>
+      <li><a href="#spec"><span class="mono">03</span>Services</a></li>
+      <li><a href="#programme"><span class="mono">04</span>48-hour process</a></li>
+      <li><a href="#trades"><span class="mono">05</span>Trades</a></li>
+      <li><a href="#work"><span class="mono">06</span>Our work</a></li>
+      <li><a href="#quote"><span class="mono">07</span>Pricing</a></li>
+      <li><a href="#notes"><span class="mono">08</span>Questions</a></li>
+      <li><a href="#contact"><span class="mono">09</span>Get a quote</a></li>
+    </ol>
+    <p class="menu__foot mono"><a href="https://wa.me/27694890725">WhatsApp +27 69 489 0725</a><a href="mailto:info@clearcutweb.co.za">info@clearcutweb.co.za</a></p>
+  </div>
+</div>
+
+<aside class="tb" aria-label="Where you are on the page">
+  <div class="tb__cell tb__drg" aria-hidden="true"><span class="tb__k">Drg</span><span class="tb__v">CCW-001</span></div>
+  <div class="tb__cell tb__sheet" aria-hidden="true"><span class="tb__k">Sheet</span><span class="tb__v"><span class="tb__num"><span class="tb__cur">01</span></span>/09</span></div>
+  <div class="tb__cell tb__title" aria-hidden="true"><span class="tb__k">Title</span><span class="tb__v tb__name"><span class="tb__cur-title">Site survey</span></span></div>
+  <div class="tb__bar" aria-hidden="true"><span></span></div>
+  <a class="tb__cta" href="https://wa.me/27694890725?text=Hi%20ClearCut%20Web%2C%20I%27d%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener" data-cursor="Chat"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp us</span></a>
+</aside>
+
+<div id="smooth-wrapper">
+<div id="smooth-content">
+<main id="main">
+
+  <!-- 01 SITE SURVEY -->
+  <section class="hero sheet" id="top" data-sheet="01" data-title="Site survey">
+    <canvas class="hero__gl gl" aria-hidden="true" data-line="#10B981"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="wrap hero__inner">
+      <div class="sheet-head mono" aria-hidden="true"><span>01 — Site survey</span><span class="hero__coords">25°59′S · 28°07′E · Midrand</span></div>
+
+      <p class="hero__kicker mono"><span class="tick" aria-hidden="true"></span>Websites for trade businesses in Gauteng</p>
+
+      <h1 class="hero__title" aria-label="Measure twice. Cut once.">
+        <span class="ht-line ht-l1" aria-hidden="true">
+          <span class="ht-mask"><span class="ht-w">Measure</span></span> <span class="ht-mask"><span class="ht-w">twice.</span></span>
+          <span class="dim dim--1"><i class="dim__line"></i><b class="dim__label mono">0 px</b></span>
+        </span>
+        <span class="ht-line ht-l2" aria-hidden="true">
+          <span class="ht-mask"><span class="ht-w"><span class="cutword"><span class="cw cw--a">Cut</span><span class="cw cw--b">Cut</span><i class="cw__blade"></i></span></span></span> <span class="ht-mask"><span class="ht-w">once.</span></span>
+          <span class="dim dim--2"><i class="dim__line"></i><b class="dim__label mono">0 px</b></span>
+        </span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__lede">We plan your website the way you plan a job. Properly measured, cleanly built and live in 48&nbsp;hours. For fencing, paving, solar, security and every trade in between.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#contact" data-magnetic><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">Get a free quote</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" href="#work" data-magnetic><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">See the work</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <dl class="hero__specs">
+          <div><dt class="mono">Live in</dt><dd>48<small>hrs</small></dd></div>
+          <div><dt class="mono">From</dt><dd>R299<small>/mo</small></dd></div>
+          <div><dt class="mono">Setup from</dt><dd>R0</dd></div>
+        </dl>
       </div>
     </div>
-  </nav>
 
-  <main class="flex-grow pt-20">
-    
-    <!-- HERO -->
-    <section class="relative py-20 lg:py-32 overflow-hidden">
-        <!-- Abstract Decoration -->
-        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(rgba(0,0,0,0.5) 1px, transparent 1px); background-size: 32px 32px;"></div>
-        
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
-            <div class="lg:col-span-6 space-y-8">
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-emerald-brand/20 bg-emerald-brand/5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-brand animate-pulse"></span>
-                    <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-emerald-deep">Based in Midrand, South Africa</span>
-                </div>
+    <div class="survey-tag mono" aria-hidden="true"><span class="survey-tag__id">SP·01</span><span class="survey-tag__xy">S 25.9992 · E 28.1263</span></div>
+  </section>
 
-                <h1 class="text-5xl lg:text-6xl tracking-tight leading-tight">
-                    <span class="font-serif font-extrabold text-charcoal dark:text-white block">Professional Websites for <span class="text-emerald-brand">Trade Businesses</span> That Win Clients</span>
-                </h1>
+  <!-- Marquee band -->
+  <div class="band" aria-label="Trades we build for">
+    <div class="band__row band__row--a"><ul class="band__list">
+      <li>Fencing</li><li>Paving</li><li>Boreholes</li><li>Solar</li><li>Security gates</li><li>Landscaping</li><li>Plumbing</li><li>Electrical</li><li>Renovations</li>
+    </ul></div>
+    <div class="band__row band__row--b" aria-hidden="true"><ul class="band__list">
+      <li>Palisade</li><li>ClearVu</li><li>Gate motors</li><li>Driveways</li><li>Pumps &amp; tanks</li><li>Inverters</li><li>Irrigation</li><li>COC certificates</li><li>Kitchens</li>
+    </ul></div>
+  </div>
 
-                <p class="text-lg text-slate-500 font-light max-w-lg leading-relaxed">
-                    You're great at what you do — fencing, paving, drilling, security. We make sure your customers can find you online. Fast setup, zero hassle.
-                </p>
+  <!-- 02 THE BRIEF -->
+  <section class="brief sheet" id="brief" data-sheet="02" data-title="The brief">
+    <div class="wrap">
+      <div class="sheet-head mono" aria-hidden="true"><span>02 — The brief</span><span>Why go online</span></div>
+      <p class="brief__text" data-scrub>Most trade businesses run on word of mouth. It works, until a homeowner types <span class="chip chip--search" aria-hidden="true"><svg><use href="#i-search"/></svg><span class="chip__typed">palisade fencing near me</span></span><span class="sr-only">“palisade fencing near me”</span> at nine at night and phones whoever shows up first. <em>We make sure that’s you.</em></p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-4">
-                    <a href="#contact" class="px-7 py-3.5 bg-emerald-brand text-white font-semibold rounded-xl shadow-lg shadow-emerald-brand/20 hover:bg-emerald-deep transition-colors">Get Your Free Quote →</a>
-                    <a href="#process" class="px-7 py-3.5 bg-white dark:bg-slate-800 text-charcoal dark:text-white font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">See How It Works</a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-6 flex justify-center lg:justify-end">
-                <div class="bg-white dark:bg-slate-800/50 rounded-3xl p-8 lg:p-10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] border border-slate-100 dark:border-slate-700/50 w-full max-w-md relative">
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-8 border-b border-slate-100 dark:border-slate-700/50 pb-4">Why Go Online?</h3>
-                    <div class="space-y-6">
-                        <div class="flex items-center justify-between border-b border-slate-50 pb-4">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-10 h-10 rounded-lg bg-emerald-brand/10 text-emerald-brand flex items-center justify-center">
-                                    <span class="material-symbols-outlined">search</span>
-                                </div>
-                                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Google searches daily</span>
-                            </div>
-                            <span class="font-serif text-2xl font-bold text-charcoal dark:text-white">8.5B</span>
-                        </div>
-                        <div class="flex items-center justify-between border-b border-slate-50 pb-4">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center">
-                                    <span class="material-symbols-outlined">analytics</span>
-                                </div>
-                                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Buyers research online first</span>
-                            </div>
-                            <span class="font-serif text-2xl font-bold text-charcoal dark:text-white">81%</span>
-                        </div>
-                        <div class="flex items-center justify-between border-b border-slate-50 pb-4">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center">
-                                    <span class="material-symbols-outlined">smartphone</span>
-                                </div>
-                                <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Local searches lead to action</span>
-                            </div>
-                            <span class="font-serif text-2xl font-bold text-charcoal dark:text-white">76%</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-2">
-                            <div class="flex items-center space-x-4">
-                                <div class="w-10 h-10 rounded-lg bg-emerald-brand text-white flex items-center justify-center shadow-md">
-                                    <span class="material-symbols-outlined">timer</span>
-                                </div>
-                                <span class="text-sm font-bold text-charcoal dark:text-slate-200">Our turnaround time</span>
-                            </div>
-                            <span class="font-serif text-2xl font-bold text-emerald-brand">48 Hrs</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="facts">
+        <div class="fact">
+          <p class="fact__n"><span data-count="8.5" data-decimals="1">8.5</span><small>bn</small></p>
+          <p class="fact__t">Google searches every day. Your customers are already looking.</p>
+          <p class="fact__s mono">Est. global daily searches</p>
         </div>
-    </section>
-
-    <!-- TRUST BAR -->
-    <div class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
-        <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center lg:justify-between items-center gap-6">
-            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-400">
-                <span class="material-symbols-outlined text-emerald-brand">rocket_launch</span>
-                <span class="text-sm font-semibold">Live in 48 hours</span>
-            </div>
-            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-400">
-                <span class="material-symbols-outlined text-emerald-brand">lock</span>
-                <span class="text-sm font-semibold">SSL Secure</span>
-            </div>
-            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-400">
-                <span class="material-symbols-outlined text-emerald-brand">devices</span>
-                <span class="text-sm font-semibold">Mobile-First Design</span>
-            </div>
-            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-400">
-                <span class="material-symbols-outlined text-emerald-brand">location_on</span>
-                <span class="text-sm font-semibold">South African Based</span>
-            </div>
-            <div class="flex items-center space-x-3 text-slate-600 dark:text-slate-400">
-                <span class="material-symbols-outlined text-emerald-brand">forum</span>
-                <span class="text-sm font-semibold">WhatsApp Support</span>
-            </div>
+        <div class="fact">
+          <p class="fact__n"><span data-count="76">76</span><small>%</small></p>
+          <p class="fact__t">of people who search for something nearby on their phone visit a business within a day.</p>
+          <p class="fact__s mono">Source: Google, 2016</p>
         </div>
+        <div class="fact fact--accent">
+          <p class="fact__n"><span data-count="48">48</span><small>hrs</small></p>
+          <p class="fact__t">from receiving your photos and details to your site going live.</p>
+          <p class="fact__s mono">Our turnaround</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- SERVICES -->
-    <section class="py-24 bg-off-white dark:bg-slate-900" id="services">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-4">What We Do</span>
-                <h2 class="text-4xl font-serif font-extrabold text-charcoal dark:text-white mb-6">Everything You Need to Get Found Online</h2>
-                <p class="text-slate-500 dark:text-slate-400 leading-relaxed">We handle the tech so you can focus on your trade. No jargon, no fuss — just a website that brings you leads.</p>
-            </div>
+  <!-- 03 SPECIFICATION -->
+  <section class="spec sheet sheet--paper" id="spec" data-sheet="03" data-title="Services">
+    <div class="wrap">
+      <div class="sheet-head mono" aria-hidden="true"><span>03 — Specification</span><span>Bill of quantities</span></div>
+      <div class="sec-intro">
+        <h2 class="h2" data-split>Everything a trade website needs. <em>Nothing it doesn’t.</em></h2>
+        <p class="lead">No jargon and no add-ons you’ll never use. Here’s exactly what goes into a ClearCut site, and which plan includes it.</p>
+      </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">brush</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Custom Website Design</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">A professional site built to showcase your work, display your services, and make it easy for customers to contact you.</p>
-                </div>
-                <!-- Service 2 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">troubleshoot</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Google Visibility</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">We set up your Google Business Profile and optimise your site so local customers find you when they search.</p>
-                </div>
-                <!-- Service 3 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">smartphone</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Mobile-Ready</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Your site looks and works perfectly on phones — because that's where most of your customers are browsing.</p>
-                </div>
-                <!-- Service 4 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">speed</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Speed Optimised</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Fast-loading pages keep visitors engaged. We build lean, quick sites — even on slower South African connections.</p>
-                </div>
-                <!-- Service 5 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">chat</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">WhatsApp Integration</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">One-tap WhatsApp buttons so customers can message you instantly — the way South Africans prefer to communicate.</p>
-                </div>
-                <!-- Service 6 -->
-                <div class="bg-white dark:bg-slate-800/40 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-md transition-all group">
-                    <div class="w-14 h-14 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-700/50 flex items-center justify-center text-charcoal dark:text-slate-300 mb-6 group-hover:bg-emerald-brand group-hover:text-white dark:group-hover:text-white transition-colors">
-                        <span class="material-symbols-outlined">support_agent</span>
-                    </div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Ongoing Support</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Need a change? We're a WhatsApp message away. Updates, edits, and support handled quickly and personally.</p>
-                </div>
-            </div>
+      <div class="boq" role="table" aria-label="What we include">
+        <div class="boq__head mono" role="row">
+          <span role="columnheader">Item</span><span role="columnheader">Description</span><span role="columnheader">Included in</span>
         </div>
-    </section>
-
-    <!-- INDUSTRIES -->
-    <section class="py-24 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800" id="industries">
-        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            
-            <div class="space-y-8 order-2 lg:order-1">
-                <div class="aspect-[4/3] bg-charcoal dark:bg-slate-950 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-end p-8">
-                    <!-- Architectural abstract lines -->
-                    <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
-                    
-                    <div class="relative z-10 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-6">
-                        <div class="flex items-center space-x-2 mb-4 border-b border-white/10 pb-3">
-                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                            <div class="w-3 h-3 rounded-full bg-emerald-brand"></div>
-                        </div>
-                        <h4 class="font-serif text-white text-xl font-bold mb-3">Secure Fencing Solutions, Gauteng</h4>
-                        <div class="space-y-2">
-                            <div class="h-2 bg-white/20 rounded-full w-full"></div>
-                            <div class="h-2 bg-white/20 rounded-full w-4/5"></div>
-                            <div class="h-2 bg-emerald-brand/50 rounded-full w-3/5"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="absolute top-6 right-6 bg-emerald-brand text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center space-x-1 shadow-lg shadow-emerald-brand/30">
-                        <span class="material-symbols-outlined text-[14px]">check_circle</span>
-                        <span>Site Live in 48h</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="order-1 lg:order-2">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-4">Who We Serve</span>
-                <h2 class="text-4xl font-serif font-extrabold text-charcoal dark:text-white mb-6">Built for Trades &amp; Service Businesses</h2>
-                <p class="text-slate-500 dark:text-slate-400 leading-relaxed mb-8">
-                    We specialise in working with skilled trade businesses — people who are experts at their craft but don't have time to figure out websites. If your customers find you by word of mouth, imagine what happens when they also find you on Google.
-                </p>
-                
-                <div class="flex flex-wrap gap-3">
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">architecture</span><span>Security Gate Installers</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">bolt</span><span>Electric Fence Companies</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">local_florist</span><span>Landscaping Contractors</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">grid_view</span><span>Paving Specialists</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">water_drop</span><span>Borehole Drillers</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">home_repair_service</span><span>Home Renovation</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">plumbing</span><span>Plumbing &amp; Electrical</span></span>
-                    <span class="px-4 py-2 rounded-lg bg-off-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center space-x-2"><span class="material-symbols-outlined text-sm text-emerald-brand">solar_power</span><span>Solar Installers</span></span>
-                </div>
-            </div>
+        <div class="boq__row" role="row" data-preview="design" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.1</span>
+          <div class="boq__desc" role="cell"><h3>Custom website design</h3><p>Built around your work, your services and your area. 1–3 pages on Starter, up to 5 on Professional, up to 10 on Premium.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">All plans</b></span>
         </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-    <section class="py-24 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800" id="portfolio">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-20">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-4">Our Work</span>
-                <h2 class="text-4xl font-serif font-extrabold text-charcoal dark:text-white mb-6">Sites We've Built</h2>
-                <p class="text-slate-500 dark:text-slate-400 leading-relaxed">Real businesses, real results. Here are some of the websites we've designed and launched for our clients.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-
-                <!-- Project 1: The Beauty -->
-                <a href="https://thebeauty.co.za/" target="_blank" rel="noopener noreferrer" class="group block">
-                    <div class="bg-white dark:bg-slate-800/40 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-lg transition-all">
-                        <div class="aspect-[16/10] bg-charcoal dark:bg-slate-950 relative flex flex-col justify-end p-6">
-                            <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
-                            <div class="relative z-10 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-6">
-                                <div class="flex items-center space-x-2 mb-4 border-b border-white/10 pb-3">
-                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-emerald-brand"></div>
-                                </div>
-                                <h4 class="font-serif text-white text-xl font-bold mb-3">The Beauty</h4>
-                                <div class="space-y-2">
-                                    <div class="h-2 bg-white/20 rounded-full w-full"></div>
-                                    <div class="h-2 bg-white/20 rounded-full w-4/5"></div>
-                                    <div class="h-2 bg-emerald-brand/50 rounded-full w-3/5"></div>
-                                </div>
-                            </div>
-                            <div class="absolute top-4 right-4 bg-emerald-brand text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center space-x-1 shadow-lg shadow-emerald-brand/30">
-                                <span class="material-symbols-outlined text-[14px]">check_circle</span>
-                                <span>Live</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center space-x-2 mb-3">
-                                <span class="material-symbols-outlined text-emerald-brand text-lg">spa</span>
-                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-brand">Beauty &amp; Wellness</span>
-                            </div>
-                            <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-2">thebeauty.co.za</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Custom website for a beauty salon &amp; spa — designed to attract bookings and showcase services with a clean, modern look.</p>
-                            <span class="inline-flex items-center space-x-1 text-sm font-medium text-emerald-brand mt-4 group-hover:underline">
-                                <span>Visit site</span>
-                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- Project 2: Gontse HVAC -->
-                <a href="https://gontsehvac.co.za/" target="_blank" rel="noopener noreferrer" class="group block">
-                    <div class="bg-white dark:bg-slate-800/40 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700/50 hover:border-emerald-brand/30 dark:hover:border-emerald-brand/50 hover:shadow-lg transition-all">
-                        <div class="aspect-[16/10] bg-charcoal dark:bg-slate-950 relative flex flex-col justify-end p-6">
-                            <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
-                            <div class="relative z-10 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-6">
-                                <div class="flex items-center space-x-2 mb-4 border-b border-white/10 pb-3">
-                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-amber-400"></div>
-                                    <div class="w-3 h-3 rounded-full bg-emerald-brand"></div>
-                                </div>
-                                <h4 class="font-serif text-white text-xl font-bold mb-3">Gontse HVAC</h4>
-                                <div class="space-y-2">
-                                    <div class="h-2 bg-white/20 rounded-full w-full"></div>
-                                    <div class="h-2 bg-white/20 rounded-full w-4/5"></div>
-                                    <div class="h-2 bg-emerald-brand/50 rounded-full w-3/5"></div>
-                                </div>
-                            </div>
-                            <div class="absolute top-4 right-4 bg-emerald-brand text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center space-x-1 shadow-lg shadow-emerald-brand/30">
-                                <span class="material-symbols-outlined text-[14px]">check_circle</span>
-                                <span>Live</span>
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <div class="flex items-center space-x-2 mb-3">
-                                <span class="material-symbols-outlined text-emerald-brand text-lg">ac_unit</span>
-                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-brand">HVAC Installation</span>
-                            </div>
-                            <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-2">gontsehvac.co.za</h3>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Professional website for an HVAC installation business — built to generate leads and establish credibility in the heating &amp; cooling industry.</p>
-                            <span class="inline-flex items-center space-x-1 text-sm font-medium text-emerald-brand mt-4 group-hover:underline">
-                                <span>Visit site</span>
-                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                            </span>
-                        </div>
-                    </div>
-                </a>
-
-            </div>
+        <div class="boq__row" role="row" data-preview="mobile" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.2</span>
+          <div class="boq__desc" role="cell"><h3>Mobile-first, fast-loading build</h3><p>Most of your customers find you on a phone. Every page is designed for that first and kept lean for slower connections.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">All plans</b></span>
         </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="py-24 bg-off-white dark:bg-slate-900" id="process">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-20">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-4">How It Works</span>
-                <h2 class="text-4xl font-serif font-extrabold text-charcoal dark:text-white mb-6">Four Simple Steps to Go Live</h2>
-                <p class="text-slate-500 dark:text-slate-400 leading-relaxed">No technical knowledge required. We guide you through every step — you just need to show up.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
-                <!-- Decorative line for lg screens -->
-                <div class="hidden lg:block absolute top-[28px] left-[10%] right-[10%] h-[2px] bg-slate-200 dark:bg-slate-800"></div>
-
-                <div class="relative z-10 text-center">
-                    <div class="w-14 h-14 mx-auto bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-full flex items-center justify-center font-serif text-2xl font-bold text-slate-400 dark:text-slate-500 mb-6 shadow-sm">1</div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Quick Chat</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Tell us about your business over a 15-minute call or WhatsApp. We'll ask the right questions.</p>
-                </div>
-                
-                <div class="relative z-10 text-center">
-                    <div class="w-14 h-14 mx-auto bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-full flex items-center justify-center font-serif text-2xl font-bold text-slate-400 dark:text-slate-500 mb-6 shadow-sm">2</div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">We Design</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Our team builds your site using your branding, photos, and content. You review and give feedback.</p>
-                </div>
-                
-                <div class="relative z-10 text-center">
-                    <div class="w-14 h-14 mx-auto bg-white dark:bg-slate-800 border-2 border-emerald-brand rounded-full flex items-center justify-center font-serif text-2xl font-bold text-emerald-brand mb-6 shadow-md shadow-emerald-brand/20">3</div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Go Live</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Once approved, your site goes live with hosting, SSL, and a professional domain — all sorted.</p>
-                </div>
-                
-                <div class="relative z-10 text-center">
-                    <div class="w-14 h-14 mx-auto bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-full flex items-center justify-center font-serif text-2xl font-bold text-slate-400 dark:text-slate-500 mb-6 shadow-sm">4</div>
-                    <h3 class="text-lg font-serif font-bold text-charcoal dark:text-white mb-3">Grow</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">We set up Google and keep your site updated. You focus on your business; we handle the web.</p>
-                </div>
-            </div>
+        <div class="boq__row" role="row" data-preview="hosting" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.3</span>
+          <div class="boq__desc" role="cell"><h3>Hosting &amp; SSL certificate</h3><p>Your site stays online and shows the padlock in the browser. We look after it.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">All plans</b></span>
         </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="py-24 bg-charcoal dark:bg-slate-950 text-white" id="pricing">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-4">Simple Pricing</span>
-                <h2 class="text-4xl font-serif font-extrabold mb-6">Transparent, No-Surprise Pricing</h2>
-                <p class="text-slate-400 leading-relaxed">Every plan includes hosting, SSL, mobile design, and WhatsApp support. No hidden fees.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Tier 1 -->
-                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm flex flex-col">
-                    <h3 class="text-xl font-serif font-bold mb-2">The Starter</h3>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold tracking-tight">R299</span><span class="text-slate-400">/mo</span>
-                    </div>
-                    <div class="text-sm text-emerald-brand font-medium mb-4 pb-4 border-b border-white/10">Setup Fee: R0</div>
-                    <p class="text-sm text-slate-400 mb-8 flex-grow">Solo contractors needing a basic digital business card.</p>
-                    
-                    <ul class="space-y-4 mb-8 text-sm text-slate-300">
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>1 – 3</strong> Pages Included</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Included</strong> Hosting &amp; SSL</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Self-serve</strong> Monthly Updates</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Basic</strong> Contact Form</span></li>
-                    </ul>
-                    <a href="#contact" class="w-full block text-center py-3.5 rounded-xl border border-white/20 hover:bg-white/10 transition-colors font-semibold shadow-sm">Select Starter</a>
-                </div>
-
-                <!-- Tier 2 -->
-                <div class="bg-emerald-deep/30 border-2 border-emerald-brand rounded-3xl p-8 shadow-[0_0_40px_rgba(16,185,129,0.15)] flex flex-col relative transform lg:-translate-y-4">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-brand text-charcoal text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Most Popular</div>
-                    <h3 class="text-xl font-serif font-bold mb-2">The Professional</h3>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold tracking-tight text-white">R399</span><span class="text-emerald-brand/80">/mo</span>
-                    </div>
-                    <div class="text-sm text-emerald-brand font-medium mb-4 pb-4 border-b border-emerald-brand/20">Setup Fee: R699</div>
-                    <p class="text-sm text-emerald-brand/80 mb-8 flex-grow">Growing local businesses wanting to rank on Google Maps.</p>
-                    
-                    <ul class="space-y-4 mb-8 text-sm text-white">
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Up to 5</strong> Pages Included</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Included</strong> Hosting &amp; SSL</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Included</strong> .co.za Domain</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Optimized</strong> for specific Gauteng areas</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>1 hour</strong> of text/image updates</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Click-to-Call + WhatsApp</strong></span></li>
-                    </ul>
-                    <a href="#contact" class="w-full block text-center py-3.5 rounded-xl bg-emerald-brand text-charcoal hover:bg-emerald-brand/90 hover:shadow-lg transition-all font-bold">Select Professional</a>
-                </div>
-
-                <!-- Tier 3 -->
-                <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm flex flex-col">
-                    <h3 class="text-xl font-serif font-bold mb-2">The Premium</h3>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold tracking-tight">R799</span><span class="text-slate-400">/mo</span>
-                    </div>
-                    <div class="text-sm text-emerald-brand font-medium mb-4 pb-4 border-b border-white/10">Setup Fee: R1,999</div>
-                    <p class="text-sm text-slate-400 mb-8 flex-grow">Established service companies needing to showcase portfolios.</p>
-                    
-                    <ul class="space-y-4 mb-8 text-sm text-slate-300">
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Up to 10</strong> Pages Included</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Included</strong> Hosting &amp; SSL</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Included</strong> .co.za Domain</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Advanced SEO + GBP</strong></span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>2 hours</strong> updates + priority</span></li>
-                        <li class="flex items-center space-x-3"><span class="material-symbols-outlined text-[16px] text-emerald-brand">check_circle</span> <span><strong>Custom Quote Forms + Galleries</strong></span></li>
-                    </ul>
-                    <a href="#contact" class="w-full block text-center py-3.5 rounded-xl border border-white/20 hover:bg-white/10 transition-colors font-semibold shadow-sm">Select Premium</a>
-                </div>
-            </div>
+        <div class="boq__row" role="row" data-preview="updates" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.4</span>
+          <div class="boq__desc" role="cell"><h3>Updates to text &amp; photos</h3><p>Self-serve monthly updates on Starter, one hour of changes on Professional, two hours plus priority on Premium.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">All plans</b></span>
         </div>
-    </section>
-
-    <!-- SOCIAL PROOF -->
-    <section class="py-24 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-brand block mb-8">What Our Clients Say</span>
-            
-            <p class="text-3xl font-serif font-medium text-charcoal dark:text-white leading-snug mb-8">
-                "I had no idea how to get a website. ClearCut handled everything — I just sent photos on WhatsApp and a week later my site was live. Now I get calls from Google every week."
-            </p>
-            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 mb-16">
-                <strong class="text-charcoal dark:text-white font-bold">Thabo M.</strong> — Electric Fence Installer, Centurion
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-slate-100 dark:border-slate-800">
-                <div>
-                    <div class="font-serif text-5xl font-extrabold text-charcoal dark:text-white mb-2">50+</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Trade Businesses Online</div>
-                </div>
-                <div>
-                    <div class="font-serif text-5xl font-extrabold text-charcoal dark:text-white mb-2">7</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Average Days to Launch</div>
-                </div>
-                <div>
-                    <div class="font-serif text-5xl font-extrabold text-charcoal dark:text-white mb-2">98%</div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Client Satisfaction</div>
-                </div>
-            </div>
+        <div class="boq__row" role="row" data-preview="domain" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.5</span>
+          <div class="boq__desc" role="cell"><h3>Your own .co.za domain</h3><p>A proper web address with your business name in it, registered and renewed for you.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">Professional</b><b class="tag">Premium</b></span>
         </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-24 bg-off-white dark:bg-slate-900 relative overflow-hidden" id="contact">
-        <div class="max-w-3xl mx-auto px-6 relative z-10">
-            <div class="bg-white dark:bg-slate-800/80 rounded-3xl p-12 text-center shadow-xl border border-slate-100 dark:border-slate-700 relative overflow-hidden">
-                <!-- Inner glow -->
-                <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-emerald-brand to-transparent opacity-50"></div>
-                
-                <h2 class="text-4xl font-serif font-extrabold text-charcoal dark:text-white mb-4">Ready to Get Your Business Online?</h2>
-                <p class="text-slate-500 dark:text-slate-400 mb-10 text-lg">Drop your details and we'll get back to you within 24 hours with a free, no-obligation quote. Or message us directly on WhatsApp.</p>
-                
-                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-8" onsubmit="event.preventDefault(); const phone = document.getElementById('quotePhone').value; window.open(`https://wa.me/27694890725?text=${encodeURIComponent('Hi ClearCut Web! I am interested in getting a quote. My phone number is ' + phone)}`, '_blank');">
-                    <input id="quotePhone" type="tel" class="flex-grow px-5 py-3.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-off-white dark:bg-slate-700 outline-none focus:border-emerald-brand focus:ring-2 focus:ring-emerald-brand/20 transition-all font-sans text-charcoal dark:text-white placeholder-slate-400 dark:placeholder-slate-400" placeholder="Your phone number" required />
-                    <button type="submit" class="px-8 py-3.5 bg-emerald-brand text-white font-bold rounded-xl shadow-lg shadow-emerald-brand/20 hover:bg-emerald-deep transition-colors whitespace-nowrap">Get My Quote</button>
-                </form>
-
-                <p class="text-sm font-medium text-slate-400">
-                    Or WhatsApp us directly: <a href="https://wa.me/27694890725" class="text-emerald-brand font-bold hover:underline">+27 69 489 0725</a>
-                </p>
-            </div>
+        <div class="boq__row" role="row" data-preview="whatsapp" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.6</span>
+          <div class="boq__desc" role="cell"><h3>Click-to-call &amp; WhatsApp buttons</h3><p>One tap from your website to your phone. The way South Africans prefer to get in touch.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">Professional</b><b class="tag">Premium</b></span>
         </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-charcoal dark:bg-slate-950 text-white pt-20 pb-10 border-t-4 border-emerald-brand dark:border-emerald-brand/80">
-    <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <div class="lg:col-span-1 space-y-6">
-                <!-- Footer Logo Dark Mode -->
-                <a href="#" class="flex items-center space-x-3 group mb-2">
-                    <svg class="w-8 h-8 text-emerald-brand transition-transform group-hover:scale-105" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 48V6h42M94 52v42H52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"/><rect x="38" y="38" width="24" height="24" fill="currentColor"/></svg>
-                    <span class="text-2xl font-serif font-extrabold text-white">ClearCut <span class="font-sans font-light text-emerald-brand ml-0.5">Web</span></span>
-                </a>
-                <p class="text-sm text-slate-400 leading-relaxed">
-                    Precision-engineered digital infrastructure for local business excellence. Professional websites for South African trade businesses that drive real leads.
-                </p>
-                <div class="flex items-center space-x-2 text-sm text-slate-300">
-                    <span class="material-symbols-outlined text-[18px] text-emerald-brand">location_on</span>
-                    <span>Midrand, Gauteng, South Africa</span>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-emerald-brand mb-6">Services</h4>
-                <ul class="space-y-3 text-sm text-slate-400">
-                    <li><a href="#services" class="hover:text-white transition-colors">Website Design</a></li>
-                    <li><a href="#services" class="hover:text-white transition-colors">Google Setup</a></li>
-                    <li><a href="#services" class="hover:text-white transition-colors">Mobile Optimisation</a></li>
-                    <li><a href="#services" class="hover:text-white transition-colors">WhatsApp Integration</a></li>
-                    <li><a href="#services" class="hover:text-white transition-colors">Ongoing Support</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-emerald-brand mb-6">Industries</h4>
-                <ul class="space-y-3 text-sm text-slate-400">
-                    <li><a href="#industries" class="hover:text-white transition-colors">Security &amp; Fencing</a></li>
-                    <li><a href="#industries" class="hover:text-white transition-colors">Paving &amp; Landscaping</a></li>
-                    <li><a href="#industries" class="hover:text-white transition-colors">Borehole Drilling</a></li>
-                    <li><a href="#industries" class="hover:text-white transition-colors">Solar Installation</a></li>
-                    <li><a href="#industries" class="hover:text-white transition-colors">Home Renovation</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-xs font-bold uppercase tracking-widest text-emerald-brand mb-6">Contact</h4>
-                <ul class="space-y-3 text-sm text-slate-400">
-                    <li><a href="mailto:hello@clearcutweb.co.za" class="hover:text-white transition-colors">hello@clearcutweb.co.za</a></li>
-                    <li><a href="https://wa.me/27694890725" class="hover:text-white transition-colors">WhatsApp Us</a></li>
-                    <li><a href="#contact" class="hover:text-white transition-colors">Get a Quote</a></li>
-                </ul>
-            </div>
+        <div class="boq__row" role="row" data-preview="google" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.7</span>
+          <div class="boq__desc" role="cell"><h3>Local Google visibility</h3><p>Optimised for the Gauteng areas you work in. Premium adds advanced SEO and a Google Business Profile.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">Professional</b><b class="tag">Premium</b></span>
         </div>
-
-        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-xs text-slate-500">
-                © 2026 ClearCut Web Systems. All rights reserved.
-            </p>
-            <div class="flex space-x-1">
-                <!-- Infrastructure Scale detail from raw theme -->
-                <div class="text-[9px] uppercase tracking-[0.2em] font-bold text-slate-600 mr-2 flex items-center">Structural Base</div>
-                <div class="w-3 h-1 bg-emerald-brand"></div>
-                <div class="w-3 h-1 bg-emerald-brand/60"></div>
-                <div class="w-3 h-1 bg-emerald-brand/30"></div>
-            </div>
+        <div class="boq__row" role="row" data-preview="gallery" data-cursor="Look">
+          <span class="boq__no mono" role="cell">1.8</span>
+          <div class="boq__desc" role="cell"><h3>Quote forms &amp; project galleries</h3><p>Custom forms that collect the details you need to price a job, and galleries that show off finished work.</p></div>
+          <span class="boq__inc" role="cell"><b class="tag">Premium</b></span>
         </div>
+      </div>
     </div>
-  </footer>
+    <div class="boq-preview" aria-hidden="true"><div class="boq-preview__inner"></div><span class="boq-preview__cap mono"></span></div>
+  </section>
 
-  <!-- WHATSAPP FLOAT -->
-  <a href="https://wa.me/27694890725" target="_blank" rel="noopener" class="wa-float fixed bottom-6 right-6 z-[99] w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
+  <!-- 04 PROGRAMME -->
+  <section class="prog sheet" id="programme" data-sheet="04" data-title="48-hour process">
+    <div class="prog__pin">
+      <div class="wrap prog__grid">
+        <div class="prog__left">
+          <div class="sheet-head mono" aria-hidden="true"><span>04 — Programme</span><span>Typical 48-hour build</span></div>
+          <h2 class="h2" data-split>From first message to <em>live site</em> in 48&nbsp;hours.</h2>
+          <p class="lead">A typical programme once we have your logo, photos and list of services. You’re in the loop the whole way, on WhatsApp.</p>
 
-  <script>
-    // Theme Toggle Logic
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const htmlElement = document.documentElement;
+          <div class="gantt" role="list" aria-label="The 48-hour programme">
+            <div class="gantt__axis mono" aria-hidden="true"><span>0h</span><span>12h</span><span>24h</span><span>36h</span><span>48h</span></div>
+            <div class="gantt__rows">
+              <div class="gantt__row" role="listitem" style="--s:0;--e:2"><span class="gantt__label"><b class="mono">A</b>Brief on WhatsApp</span><span class="gantt__track"><i class="gantt__bar"></i></span></div>
+              <div class="gantt__row" role="listitem" style="--s:1;--e:8"><span class="gantt__label"><b class="mono">B</b>Your photos, logo &amp; services</span><span class="gantt__track"><i class="gantt__bar"></i></span></div>
+              <div class="gantt__row" role="listitem" style="--s:6;--e:30"><span class="gantt__label"><b class="mono">C</b>Design &amp; build</span><span class="gantt__track"><i class="gantt__bar"></i></span></div>
+              <div class="gantt__row" role="listitem" style="--s:30;--e:40"><span class="gantt__label"><b class="mono">D</b>Your review &amp; changes</span><span class="gantt__track"><i class="gantt__bar"></i></span></div>
+              <div class="gantt__row" role="listitem" style="--s:38;--e:46"><span class="gantt__label"><b class="mono">E</b>Domain, SSL &amp; Google</span><span class="gantt__track"><i class="gantt__bar"></i></span></div>
+              <div class="gantt__row gantt__row--ms" role="listitem" style="--s:47.2;--e:48"><span class="gantt__label"><b class="mono">F</b>Go live</span><span class="gantt__track"><i class="gantt__ms"></i></span></div>
+              <i class="gantt__head" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
 
-    // Check on load
-    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        htmlElement.classList.add('dark');
-        htmlElement.classList.remove('light');
-    } else {
-        htmlElement.classList.add('light');
-        htmlElement.classList.remove('dark');
-    }
+        <div class="prog__right" aria-hidden="true">
+          <p class="clock mono"><span class="clock__k">T+</span><span class="clock__v">48:00</span><span class="clock__u">hrs</span></p>
+          <div class="device">
+            <div class="device__bar">
+              <span class="device__dots"><i></i><i></i><i></i></span>
+              <span class="device__url"><svg class="device__lock"><use href="#i-lock"/></svg><span class="url url--draft">preview.clearcutweb.co.za</span><span class="url url--live">ridgelinefencing.co.za</span></span>
+              <span class="device__status"><span class="st st--draft">Draft</span><span class="st st--live">Live</span></span>
+            </div>
+            <div class="device__body">
+              <div class="dv dv--skel">
+                <div class="sk sk-nav"><b></b><b></b><b></b><b></b></div>
+                <div class="sk sk-hero"><div><b class="w9"></b><b class="w7"></b><b class="w5 thin"></b><span><b class="btn"></b><b class="btn"></b></span></div><div class="sk-img"></div></div>
+                <div class="sk sk-cards"><b></b><b></b><b></b></div>
+              </div>
+              <div class="dv dv--site">
+                <div class="ms-nav"><span class="ms-logo"><i></i>Ridgeline Fencing</span><span class="ms-links"><span>Palisade</span><span>ClearVu</span><span>Gallery</span></span></div>
+                <div class="ms-hero">
+                  <div>
+                    <p class="ms-kick">Midrand · Free site quotes</p>
+                    <p class="ms-h">Palisade &amp; ClearVu fencing, done right.</p>
+                    <p class="ms-btns"><span class="ms-btn ms-btn--wa"><svg><use href="#i-wa"/></svg>WhatsApp us</span><span class="ms-btn">Call now</span></p>
+                  </div>
+                  <div class="ms-img"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-opacity=".55" stroke-width="3"><path d="M8 90V24l3-6 3 6M20 90V24l3-6 3 6M32 90V24l3-6 3 6M44 90V24l3-6 3 6M56 90V24l3-6 3 6M68 90V24l3-6 3 6M80 90V24l3-6 3 6M92 90V24l3-6 3 6M104 90V24l3-6 3 6"/><path d="M0 36h120M0 74h120" stroke-width="2.5"/></g></svg></div>
+                </div>
+                <div class="ms-cards"><span>Palisade</span><span>ClearVu</span><span>Electric</span></div>
+              </div>
+              <div class="dv dv--notes">
+                <span class="note n1">Bigger logo?<b>✓ Done</b></span>
+                <span class="note n2">Add Centurion<b>✓ Done</b></span>
+                <span class="note n3">Swap hero photo<b>✓ Done</b></span>
+              </div>
+              <span class="gpin"><svg><use href="#i-pin"/></svg><b>On Google</b></span>
+            </div>
+          </div>
+          <div class="toast">
+            <span class="toast__icon"><svg><use href="#i-wa"/></svg></span>
+            <span><b>New enquiry</b><span>“Hi, can I get a quote for 40m of palisade?”</span></span>
+          </div>
+          <p class="device__cap mono">Example build</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Handle toggle click
-    themeToggleBtn.addEventListener('click', () => {
-        if (htmlElement.classList.contains('dark')) {
-            htmlElement.classList.remove('dark');
-            htmlElement.classList.add('light');
-            localStorage.theme = 'light';
-        } else {
-            htmlElement.classList.add('dark');
-            htmlElement.classList.remove('light');
-            localStorage.theme = 'dark';
-        }
-    });
+  <!-- 05 TRADES -->
+  <section class="trades sheet sheet--forest" id="trades" data-sheet="05" data-title="Trades">
+    <div class="wrap">
+      <div class="sheet-head mono" aria-hidden="true"><span>05 — Details</span><span>Drawn up for your trade</span></div>
+      <div class="sec-intro">
+        <h2 class="h2" data-split>We know the work. <em>We’ll show it properly.</em></h2>
+        <p class="lead">Every trade gets searched differently and sells differently. We build the pages your customers look for, in the words they actually type.</p>
+      </div>
 
-    // Handle system preference changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!('theme' in localStorage)) {
-            if (e.matches) {
-                htmlElement.classList.add('dark');
-                htmlElement.classList.remove('light');
-            } else {
-                htmlElement.classList.add('light');
-                htmlElement.classList.remove('dark');
-            }
-        }
-    });
-  </script>
+      <div class="trades__grid">
+        <div class="trades__tabs" role="tablist" aria-label="Choose a trade">
+          <button class="trade-tab" role="tab" id="tab-fencing" aria-controls="trade-panel" aria-selected="true" tabindex="0" data-trade="fencing"><span class="mono">05/A</span>Fencing</button>
+          <button class="trade-tab" role="tab" id="tab-paving" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="paving"><span class="mono">05/B</span>Paving</button>
+          <button class="trade-tab" role="tab" id="tab-borehole" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="borehole"><span class="mono">05/C</span>Boreholes</button>
+          <button class="trade-tab" role="tab" id="tab-solar" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="solar"><span class="mono">05/D</span>Solar</button>
+          <button class="trade-tab" role="tab" id="tab-gates" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="gates"><span class="mono">05/E</span>Security &amp; gates</button>
+          <button class="trade-tab" role="tab" id="tab-landscaping" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="landscaping"><span class="mono">05/F</span>Landscaping</button>
+          <button class="trade-tab" role="tab" id="tab-plumbing" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="plumbing"><span class="mono">05/G</span>Plumbing &amp; electrical</button>
+          <button class="trade-tab" role="tab" id="tab-renovations" aria-controls="trade-panel" aria-selected="false" tabindex="-1" data-trade="renovations"><span class="mono">05/H</span>Renovations</button>
+        </div>
+
+        <div class="trades__panel" id="trade-panel" role="tabpanel" aria-labelledby="tab-fencing" data-cursor="Detail">
+          <div class="drawing">
+            <svg class="drawing__svg" viewBox="0 0 640 420" role="img" aria-label="Technical drawing: palisade fence elevation"></svg>
+            <div class="drawing__block mono" aria-hidden="true">
+              <span class="db-cell"><i>Detail</i><b class="db-id">05/A</b></span>
+              <span class="db-cell db-cell--wide"><i>Title</i><b class="db-title">W-pale palisade · elevation</b></span>
+              <span class="db-cell"><i>Scale</i><b class="db-scale">1:50</b></span>
+            </div>
+          </div>
+          <div class="trade-info">
+            <div class="trade-info__row">
+              <span class="mono trade-info__k">Your customer types</span>
+              <span class="chip chip--search chip--light"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="trade-q">palisade fencing midrand</span></span>
+            </div>
+            <div class="trade-info__row">
+              <span class="mono trade-info__k">Pages we’d build</span>
+              <span class="trade-pages">Home · Palisade · ClearVu · Electric fencing · Gallery · Free site quote</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 AS-BUILT -->
+  <section class="work sheet sheet--paper" id="work" data-sheet="06" data-title="Our work">
+    <div class="wrap">
+      <div class="sheet-head mono" aria-hidden="true"><span>06 — As built</span><span>Completed projects</span></div>
+      <div class="sec-intro sec-intro--split">
+        <h2 class="h2" data-split>Built, launched <em>and working.</em></h2>
+        <p class="lead">Two real businesses, live today. Tap through and see them on your own phone.</p>
+      </div>
+
+      <div class="projects">
+        <a class="project" href="https://thebeauty.co.za/" target="_blank" rel="noopener" data-cursor="Visit site">
+          <div class="project__frame">
+            <div class="pm pm--beauty" aria-hidden="true">
+              <div class="pm__bar"><i></i><i></i><i></i><span>thebeauty.co.za</span></div>
+              <div class="pm__page">
+                <div class="bt-nav"><span class="bt-dot"></span><span class="bt-links"><span>About</span><span>Services</span><span>Reviews</span><span>Contact</span><b>Book now</b></span></div>
+                <div class="bt-hero">
+                  <div class="bt-logo"><span>THE<br>BEAUTY</span><em>Face · Body · Nails</em></div>
+                  <p class="bt-script">Where beauty meets artistry</p>
+                  <p class="bt-addr">250 Pretorius Street · Vorna Valley · Midrand</p>
+                  <p class="bt-btns"><b>Book appointment</b><span>Our services</span></p>
+                </div>
+                <div class="bt-about"><p class="bt-h">Your beauty, our passion</p><i></i><i></i><i class="short"></i></div>
+                <div class="bt-services"><p class="bt-h bt-h--gold">Our services</p><div><span>Facials</span><span>Nail services</span><span>Body treatments</span><span>Manicures &amp; pedicures</span></div></div>
+                <div class="bt-reviews"><p class="bt-h">What our clients say</p><div><i></i><i></i><i></i></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__meta">
+            <dl class="project__spec mono">
+              <div><dt>Client</dt><dd>The Beauty Midrand</dd></div>
+              <div><dt>Sector</dt><dd>Beauty &amp; wellness</dd></div>
+              <div><dt>Status</dt><dd><i class="live-dot"></i>Live</dd></div>
+            </dl>
+            <h3>thebeauty.co.za <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></h3>
+            <p>A salon and spa site in black and gold, built to turn visitors into bookings for facials, nails and body treatments.</p>
+          </div>
+        </a>
+
+        <a class="project" href="https://gontsehvac.co.za/" target="_blank" rel="noopener" data-cursor="Visit site">
+          <div class="project__frame">
+            <div class="pm pm--hvac" aria-hidden="true">
+              <div class="pm__bar"><i></i><i></i><i></i><span>gontsehvac.co.za</span></div>
+              <div class="pm__page">
+                <div class="hv-nav"><span class="hv-logo"><b>GONTSE</b><small>Air conditioning &amp; heating</small></span><span class="hv-links"><span>About</span><span>Services</span><span>Projects</span><b>Call us</b></span></div>
+                <div class="hv-hero">
+                  <div>
+                    <p class="hv-badge">B-BBEE Level 1 · 100% Black owned</p>
+                    <p class="hv-h">Expert <em>HVAC</em> Solutions in Gauteng &amp; Johannesburg</p>
+                    <p class="hv-sub">Keeping South Africa cool in summer, warm in winter.</p>
+                    <p class="hv-btns"><b>Get a free quote</b><span>Our services</span></p>
+                    <p class="hv-stats"><span><b>10+</b>Years</span><span><b>330+</b>Units serviced</span><span><b>3</b>HVAC teams</span></p>
+                  </div>
+                  <div class="hv-dial"><span class="hv-ring"></span><b>22<sup>°C</sup></b><small>Optimal comfort</small></div>
+                </div>
+                <div class="hv-services"><p>Our HVAC services</p><div><span>Air conditioning</span><span>Heating</span><span>Ventilation</span><span>Coldrooms</span><span>Maintenance</span><span>VRV &amp; VRF</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="project__meta">
+            <dl class="project__spec mono">
+              <div><dt>Client</dt><dd>Gontse Air Conditioning &amp; Heating</dd></div>
+              <div><dt>Sector</dt><dd>HVAC installation</dd></div>
+              <div><dt>Status</dt><dd><i class="live-dot"></i>Live</dd></div>
+            </dl>
+            <h3>gontsehvac.co.za <svg aria-hidden="true"><use href="#i-arrow-ur"/></svg></h3>
+            <p>A lead-generating site for an HVAC installer, with services, completed projects and a quote button on every screen.</p>
+          </div>
+        </a>
+
+        <a class="project project--plot" href="#contact" data-cursor="Claim it">
+          <div class="plot">
+            <span class="plot__id mono">Erf 003</span>
+            <p class="plot__h">This plot is available.</p>
+            <p class="plot__t">Your business could be the next site we build.</p>
+            <span class="plot__cta">Start your site <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 QUOTATION -->
+  <section class="quote sheet" id="quote" data-sheet="07" data-title="Pricing">
+    <div class="wrap">
+      <div class="sheet-head mono" aria-hidden="true"><span>07 — Quotation</span><span>No hidden fees</span></div>
+      <div class="sec-intro sec-intro--split">
+        <h2 class="h2" data-split>Priced like a proper quote. <em>Everything itemised.</em></h2>
+        <div class="quote__side">
+          <p class="lead">Every plan includes hosting, SSL, a mobile-first design and WhatsApp support.</p>
+          <div class="toggle" role="group" aria-label="Show prices as">
+            <button type="button" class="toggle__btn is-on" data-mode="mo" aria-pressed="true">Monthly</button>
+            <button type="button" class="toggle__btn" data-mode="yr" aria-pressed="false">First-year total</button>
+            <i class="toggle__thumb" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc">
+        <div class="doc__head">
+          <div class="doc__brand"><svg aria-hidden="true"><use href="#mark"/></svg><span>ClearCut<b>Web</b></span></div>
+          <p class="doc__title">Quotation</p>
+          <dl class="doc__meta mono">
+            <div><dt>Ref</dt><dd>CCW-Q-2026</dd></div>
+            <div><dt>For</dt><dd>Your business</dd></div>
+            <div><dt>From</dt><dd>ClearCut Web, Midrand</dd></div>
+          </dl>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <header class="plan__head">
+              <p class="plan__code mono">Option A</p>
+              <h3 class="plan__name">Starter</h3>
+              <p class="plan__for">For solo contractors who need a sharp digital business card.</p>
+            </header>
+            <p class="plan__price"><span class="plan__cur">R</span><span class="plan__amt" data-mo="299" data-yr="3588">299</span><span class="plan__per">/mo</span></p>
+            <p class="plan__setup mono" data-mo="Setup (once-off): R0" data-yr="R0 setup + 12 × R299">Setup (once-off): R0</p>
+            <ul class="plan__items">
+              <li><span>Pages</span><b>1–3</b></li>
+              <li><span>Hosting &amp; SSL</span><b>Included</b></li>
+              <li><span>Updates</span><b>Self-serve</b></li>
+              <li><span>Contact form</span><b>Basic</b></li>
+            </ul>
+            <a class="btn btn--line btn--block" href="#contact" data-plan="Starter"><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">Accept Starter</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="plan plan--rec">
+            <span class="stamp" aria-hidden="true"><span>Most<br>popular</span></span>
+            <header class="plan__head">
+              <p class="plan__code mono">Option B</p>
+              <h3 class="plan__name">Professional</h3>
+              <p class="plan__for">For growing local businesses that want to rank on Google Maps.</p>
+            </header>
+            <p class="plan__price"><span class="plan__cur">R</span><span class="plan__amt" data-mo="399" data-yr="5487">399</span><span class="plan__per">/mo</span></p>
+            <p class="plan__setup mono" data-mo="Setup (once-off): R699" data-yr="R699 setup + 12 × R399">Setup (once-off): R699</p>
+            <ul class="plan__items">
+              <li><span>Pages</span><b>Up to 5</b></li>
+              <li><span>Hosting &amp; SSL</span><b>Included</b></li>
+              <li><span>.co.za domain</span><b>Included</b></li>
+              <li><span>Google</span><b>Your Gauteng areas</b></li>
+              <li><span>Updates</span><b>1 hour a month</b></li>
+              <li><span>Click-to-call &amp; WhatsApp</span><b>Included</b></li>
+            </ul>
+            <a class="btn btn--solid btn--block" href="#contact" data-plan="Professional" data-magnetic><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">Accept Professional</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="plan">
+            <header class="plan__head">
+              <p class="plan__code mono">Option C</p>
+              <h3 class="plan__name">Premium</h3>
+              <p class="plan__for">For established companies that need to show off a portfolio.</p>
+            </header>
+            <p class="plan__price"><span class="plan__cur">R</span><span class="plan__amt" data-mo="799" data-yr="11587">799</span><span class="plan__per">/mo</span></p>
+            <p class="plan__setup mono" data-mo="Setup (once-off): R1,999" data-yr="R1,999 setup + 12 × R799">Setup (once-off): R1,999</p>
+            <ul class="plan__items">
+              <li><span>Pages</span><b>Up to 10</b></li>
+              <li><span>Hosting &amp; SSL</span><b>Included</b></li>
+              <li><span>.co.za domain</span><b>Included</b></li>
+              <li><span>Google</span><b>Advanced SEO + Business Profile</b></li>
+              <li><span>Updates</span><b>2 hours + priority</b></li>
+              <li><span>Extras</span><b>Quote forms &amp; galleries</b></li>
+            </ul>
+            <a class="btn btn--line btn--block" href="#contact" data-plan="Premium"><span class="btn__fill" aria-hidden="true"></span><span class="btn__text">Accept Premium</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+        <p class="doc__foot mono"><span>Prices in rand, per month unless stated.</span><span>Signed: ClearCut Web</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 SITE NOTES -->
+  <section class="notes sheet" id="notes" data-sheet="08" data-title="Questions">
+    <div class="wrap notes__grid">
+      <div class="notes__intro">
+        <div class="sheet-head mono" aria-hidden="true"><span>08 — Site notes</span><span>FAQ</span></div>
+        <h2 class="h2" data-split>Straight <em>answers.</em></h2>
+        <p class="lead">Anything else? <a class="ulink" href="https://wa.me/27694890725" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+      </div>
+      <div class="acc-list">
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n1-btn" aria-expanded="false" aria-controls="n1"><span class="mono">N1</span><span class="acc__q">How quickly can my site go live?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n1" role="region" aria-labelledby="n1-btn"><div><p>48 hours from when we have your logo, photos and list of services. You see the site and ask for changes before it goes live.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n2-btn" aria-expanded="false" aria-controls="n2"><span class="mono">N2</span><span class="acc__q">What’s included in every plan?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n2" role="region" aria-labelledby="n2-btn"><div><p>Hosting, an SSL certificate, a mobile-first design and support on WhatsApp. Professional and Premium also include your .co.za domain. There are no hidden fees.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n3-btn" aria-expanded="false" aria-controls="n3"><span class="mono">N3</span><span class="acc__q">Do I need to be good with computers?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n3" role="region" aria-labelledby="n3-btn"><div><p>No. Send us your photos and details on WhatsApp and we handle the rest: design, hosting, Google setup and updates.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n4-btn" aria-expanded="false" aria-controls="n4"><span class="mono">N4</span><span class="acc__q">Can I change things later?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n4" role="region" aria-labelledby="n4-btn"><div><p>Yes. Starter includes self-serve monthly updates, Professional includes one hour of text and image changes a month, and Premium includes two hours plus priority.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n5-btn" aria-expanded="false" aria-controls="n5"><span class="mono">N5</span><span class="acc__q">What does the setup fee cover?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n5" role="region" aria-labelledby="n5-btn"><div><p>It’s a once-off fee for designing and building your site: R0 on Starter, R699 on Professional and R1,999 on Premium. After that you pay the monthly plan.</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button type="button" class="acc__btn" id="n6-btn" aria-expanded="false" aria-controls="n6"><span class="mono">N6</span><span class="acc__q">Where are you based?</span><svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="acc__panel" id="n6" role="region" aria-labelledby="n6-btn"><div><p>Midrand, working with trade businesses across Gauteng. Most of the work happens over WhatsApp, so you never need to come to us.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 SIGN-OFF -->
+  <section class="contact sheet sheet--forest" id="contact" data-sheet="09" data-title="Get a quote">
+    <canvas class="contact__gl gl" aria-hidden="true" data-line="#6EE7B7"></canvas>
+    <div class="wrap contact__grid">
+      <div class="contact__copy">
+        <div class="sheet-head mono" aria-hidden="true"><span>09 — Sign-off</span><span>Free quote</span></div>
+        <h2 class="h1" data-split>Let’s put you <em>on the map.</em></h2>
+        <p class="lead">Tell us about your business. We’ll open WhatsApp with your details filled in and come back to you within 24 hours with a free, no-obligation quote.</p>
+        <ul class="contact__lines">
+          <li><svg aria-hidden="true"><use href="#i-wa"/></svg><a class="ulink" href="https://wa.me/27694890725" target="_blank" rel="noopener">+27 69 489 0725</a></li>
+          <li><svg aria-hidden="true"><use href="#i-mail"/></svg><a class="ulink" href="mailto:info@clearcutweb.co.za">info@clearcutweb.co.za</a></li>
+          <li><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Mon–Fri, 08:00–17:00 · Midrand, Gauteng</span></li>
+        </ul>
+      </div>
+
+      <form class="accept" id="quoteForm" novalidate>
+        <p class="accept__head mono"><span>Acceptance</span><span>Ref CCW-Q-2026</span></p>
+        <div class="field">
+          <input id="qName" name="name" type="text" autocomplete="name" placeholder=" " required>
+          <label for="qName">Your name</label>
+        </div>
+        <div class="field">
+          <input id="qBiz" name="business" type="text" autocomplete="organization" placeholder=" ">
+          <label for="qBiz">Business name <span>(optional)</span></label>
+        </div>
+        <fieldset class="field field--chips">
+          <legend>Your trade</legend>
+          <div class="chips">
+            <label class="chip-opt"><input type="radio" name="trade" value="Fencing &amp; security" checked><span>Fencing &amp; security</span></label>
+            <label class="chip-opt"><input type="radio" name="trade" value="Paving &amp; landscaping"><span>Paving &amp; landscaping</span></label>
+            <label class="chip-opt"><input type="radio" name="trade" value="Borehole"><span>Borehole</span></label>
+            <label class="chip-opt"><input type="radio" name="trade" value="Solar"><span>Solar</span></label>
+            <label class="chip-opt"><input type="radio" name="trade" value="Plumbing &amp; electrical"><span>Plumbing &amp; electrical</span></label>
+            <label class="chip-opt"><input type="radio" name="trade" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <input id="qPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required>
+            <label for="qPhone">Phone number</label>
+          </div>
+          <div class="field field--select">
+            <select id="qPlan" name="plan">
+              <option>Not sure yet</option>
+              <option>Starter</option>
+              <option>Professional</option>
+              <option>Premium</option>
+            </select>
+            <label for="qPlan">Plan</label>
+          </div>
+        </div>
+        <p class="accept__err" id="qErr" role="alert"></p>
+        <button class="btn btn--solid btn--block btn--lg" type="submit" data-magnetic><span class="btn__fill" aria-hidden="true"></span><svg class="btn__wa" aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__text">Send on WhatsApp</span></button>
+        <p class="accept__fine">Opens WhatsApp with your message ready to send. Nothing is stored on this site.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="ClearCut Web, back to top"><svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg><span class="brand__word">ClearCut<span>Web</span></span></a>
+        <p>Quick, simple, reliable websites for South African trade businesses.</p>
+      </div>
+      <nav class="footer__col" aria-label="Footer: services">
+        <p class="mono">Services</p>
+        <a href="#spec">What’s included</a><a href="#programme">48-hour process</a><a href="#quote">Pricing</a><a href="#notes">Questions</a>
+      </nav>
+      <nav class="footer__col" aria-label="Footer: trades">
+        <p class="mono">Trades</p>
+        <a href="#trades">Fencing &amp; gates</a><a href="#trades">Paving &amp; landscaping</a><a href="#trades">Boreholes &amp; solar</a><a href="#trades">Plumbing &amp; electrical</a>
+      </nav>
+      <div class="footer__col">
+        <p class="mono">Contact</p>
+        <a href="https://wa.me/27694890725" target="_blank" rel="noopener">WhatsApp +27 69 489 0725</a><a href="mailto:info@clearcutweb.co.za">info@clearcutweb.co.za</a><span>Midrand, Gauteng</span>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">ClearCut</p>
+    <div class="footer__block mono">
+      <span><i>Drawn</i>ClearCut Web</span>
+      <span><i>Checked</i>By you</span>
+      <span><i>Location</i>25°59′S 28°07′E</span>
+      <span><i>Rev</i>2026</span>
+      <span><i>©</i><span id="year">2026</span> ClearCut Web</span>
+      <a class="totop" href="#top">Back to top <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</footer>
+</div>
+</div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/ScrollSmoother.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/DrawSVGPlugin.min.js" defer></script>
+<script src="assets/js/contours.js" defer></script>
+<script src="assets/js/drawings.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
