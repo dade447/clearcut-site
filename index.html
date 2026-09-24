@@ -24,7 +24,8 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "ClearCut Web",
-    "image": "https://www.clearcutweb.co.za/favicon.svg",
+    "image": "https://www.clearcutweb.co.za/og-image.jpg",
+    "logo": "https://www.clearcutweb.co.za/favicon.svg",
     "url": "https://www.clearcutweb.co.za/",
     "telephone": "+27694890725",
     "address": {
@@ -35,58 +36,19 @@
     },
     "description": "ClearCut Web builds professional websites for trade businesses in South Africa. Security, fencing, paving, borehole & landscaping contractors — get online fast.",
     "priceRange": "ZAR",
-    "servesCuisine": "",
     "openingHours": "Mo-Fr 08:00-17:00"
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "emerald-brand": "#10b981",
-            "emerald-deep": "#064e3b",
-            "charcoal": "#1a1a1a",
-            "off-white": "#fcfcfc",
-          },
-          fontFamily: {
-            "serif": ["Playfair Display", "serif"],
-            "sans": ["Inter", "sans-serif"]
-          },
-        },
-      },
-    }
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>
+    // Set the theme before first paint to avoid a light/dark flash
+    try { if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.classList.replace('light', 'dark'); } } catch (e) {}
   </script>
-  
-  <style type="text/tailwindcss">
-    @layer base {
-      body {
-        @apply bg-off-white dark:bg-slate-900 text-charcoal dark:text-slate-100 font-sans antialiased selection:bg-emerald-brand/30 transition-colors duration-300;
-      }
-      html { scroll-behavior: smooth; }
-    }
-
-    /* WhatsApp Breathe Animation */
-    @keyframes wa-breathe {
-      0%, 100% { box-shadow: 0 0 20px rgba(37, 211, 102, 0.3), 0 4px 15px rgba(0,0,0,0.3); }
-      50%      { box-shadow: 0 0 30px rgba(37, 211, 102, 0.5), 0 4px 20px rgba(0,0,0,0.35); transform: scale(1.05); }
-    }
-    .wa-float {
-        animation: wa-breathe 2.8s ease-in-out infinite;
-    }
-    .wa-float:hover {
-        animation: none;
-        transform: scale(1.1);
-        box-shadow: 0 0 35px rgba(37, 211, 102, 0.5), 0 6px 20px rgba(0,0,0,0.4);
-    }
-  </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -94,11 +56,7 @@
   <nav class="fixed top-0 inset-x-0 z-50 bg-off-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-all">
     <div class="max-w-6xl mx-auto px-6 h-20 flex justify-between items-center">
       <a href="#" class="flex items-center space-x-3 group">
-        <div class="w-8 h-8 relative text-emerald-brand transition-transform group-hover:scale-105">
-          <div class="absolute top-0 left-0 w-4 h-4 border-l-[3px] border-t-[3px] border-current"></div>
-          <div class="absolute bottom-0 right-0 w-4 h-4 border-r-[3px] border-b-[3px] border-current"></div>
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-emerald-brand"></div>
-        </div>
+        <svg class="w-8 h-8 text-emerald-brand transition-transform group-hover:scale-105" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 48V6h42M94 52v42H52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"/><rect x="38" y="38" width="24" height="24" fill="currentColor"/></svg>
         <span class="text-2xl font-serif font-extrabold text-charcoal dark:text-white">ClearCut <span class="font-sans font-light text-emerald-brand ml-0.5">Web</span></span>
       </a>
 
@@ -592,11 +550,7 @@
             <div class="lg:col-span-1 space-y-6">
                 <!-- Footer Logo Dark Mode -->
                 <a href="#" class="flex items-center space-x-3 group mb-2">
-                    <div class="w-8 h-8 relative text-emerald-brand transition-transform group-hover:scale-105">
-                        <div class="absolute top-0 left-0 w-4 h-4 border-l-[3px] border-t-[3px] border-current"></div>
-                        <div class="absolute bottom-0 right-0 w-4 h-4 border-r-[3px] border-b-[3px] border-current"></div>
-                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-emerald-brand"></div>
-                    </div>
+                    <svg class="w-8 h-8 text-emerald-brand transition-transform group-hover:scale-105" viewBox="0 0 100 100" aria-hidden="true"><path d="M6 48V6h42M94 52v42H52" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"/><rect x="38" y="38" width="24" height="24" fill="currentColor"/></svg>
                     <span class="text-2xl font-serif font-extrabold text-white">ClearCut <span class="font-sans font-light text-emerald-brand ml-0.5">Web</span></span>
                 </a>
                 <p class="text-sm text-slate-400 leading-relaxed">
