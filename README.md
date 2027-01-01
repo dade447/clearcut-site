@@ -28,8 +28,8 @@ Playfair Display for display type and the wordmark, Inter for reading, IBM Plex 
 drawing annotations.
 
 ## Common edits
-- **Prices**: search `data-mo=` in `index.html`. Each plan has the monthly price, the first-year
-  total (`data-yr` = setup fee + 12 × monthly) and the setup-fee lines. Keep all three in step.
+- **Prices**: search `data-mo=` in `index.html`. Each plan has the monthly price, the annual price
+  (`data-yr` = 10 × monthly, i.e. 2 months free) and the setup/savings lines. Keep all three in step.
 - **Phone number**: search `27694890725` in `index.html` and `assets/js/main.js`.
 - **Email**: search `info@clearcutweb.co.za` in `index.html`.
 - **Trade details**: the `INFO` list at the bottom of `assets/js/drawings.js` holds each trade's
@@ -38,7 +38,8 @@ drawing annotations.
   `.gantt__row` in `index.html`.
 
 ## Performance and accessibility
-About 107 KB of compressed code plus 127 KB of preloaded fonts, with no images. The contour
-shader pauses off-screen and lowers its resolution automatically on slow devices. Visitors with
-"reduce motion" switched on get a still, complete page with no smooth scrolling, custom cursor
-or animation. The trade drawings are keyboard-navigable tabs (arrow keys, Home, End).
+Lean static site with preloaded fonts, lazy-loaded WebP portfolio screenshots in `assets/img/`, and
+zero build step. The contour shader pauses off-screen and lowers its resolution automatically on
+slow devices. Visitors with "reduce motion" switched on get a still, complete page with no smooth
+scrolling, custom cursor or animation. The trade drawings are keyboard-navigable tabs (arrow keys,
+Home, End).

@@ -118,15 +118,16 @@
   });
 
   /* ------------------------------------------------------------------
-     Quotation: monthly vs first-year total
+     Quotation: monthly vs annual (2 months free)
      ------------------------------------------------------------------ */
-  var toggle = $('.toggle');
+  var toggle = $('.toggle'), billingMode = 'mo';
   function setMode(mode) {
+    billingMode = mode;
     $$('.toggle__btn', toggle).forEach(function (b) { var on = b.dataset.mode === mode; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
     toggle.classList.toggle('is-yr', mode === 'yr');
     $$('.plan').forEach(function (plan) {
       var amt = $('.plan__amt', plan), to = +amt.dataset[mode];
-      $('.plan__per', plan).textContent = mode === 'yr' ? ' year one' : '/mo';
+      $('.plan__per', plan).textContent = mode === 'yr' ? '/yr' : '/mo';
       var setup = $('.plan__setup', plan); setup.textContent = setup.dataset[mode];
       if (motion) {
         var o = { v: +amt.textContent.replace(/\D/g, '') || 0 };
@@ -162,6 +163,7 @@
     if (biz) lines.push('Business: ' + biz);
     if (trade) lines.push('Trade: ' + trade);
     lines.push('Phone: ' + phone, 'Plan: ' + plan);
+    if (billingMode === 'yr') lines.push('Billing: Annual (2 months free)');
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     var btn = form.querySelector('button[type="submit"]'), label = $('.btn__text', btn);
     btn.classList.add('is-sent'); label.textContent = 'Opening WhatsApp…';
