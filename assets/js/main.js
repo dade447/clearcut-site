@@ -15,7 +15,8 @@
   var WA = '27694890725';
   var smoother = null, recheckCursor = function () {};
 
-  var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
+  var currentYear = String(new Date().getFullYear());
+  $$('.js-year, #year').forEach(function (el) { el.textContent = currentYear; });
   var spaced = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
   var commas = function (n) { return Math.round(n).toLocaleString('en-GB'); };
   var pad = function (n, l) { n = String(n); while (n.length < (l || 2)) n = '0' + n; return n; };
@@ -26,7 +27,7 @@
     if (window.SplitText) gsap.registerPlugin(SplitText);
     if (window.ScrollSmoother) gsap.registerPlugin(ScrollSmoother);
     if (fine && window.ScrollSmoother) {
-      smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.1, effects: true, smoothTouch: false });
+      smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 0.85, effects: true, smoothTouch: false });
       root.classList.add('has-smooth');
     }
   }
@@ -45,6 +46,7 @@
   /* ------------------------------------------------------------------
      Anchor navigation (works with or without smooth scrolling)
      ------------------------------------------------------------------ */
+  var selectTradeFromLink = function () {};
   function goTo(hash) {
     var el = hash === '#top' ? d.body : d.querySelector(hash);
     if (!el) return;
@@ -58,8 +60,9 @@
     var h = a.getAttribute('href');
     if (h.length < 2) return;
     if (a.dataset.plan) { var sel = $('#qPlan'); if (sel) sel.value = a.dataset.plan; }
+    if (a.dataset.trade) selectTradeFromLink(a.dataset.trade);
     e.preventDefault();
-    if (!menu.hidden) setMenu(false);
+    if (!menu.hidden) setMenu(false, false);
     goTo(h);
     if (h === '#contact') setTimeout(function () { var n = $('#qName'); if (n) n.focus({ preventScroll: true }); }, 900);
   });
@@ -68,7 +71,7 @@
      Menu (drawing register)
      ------------------------------------------------------------------ */
   var menuBtn = $('#menuBtn'), menu = $('#menu'), tb = $('.tb');
-  function setMenu(open) {
+  function setMenu(open, restoreFocus) {
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.querySelector('.nav__menu-label').textContent = open ? 'Close' : 'Menu';
     menu.hidden = !open;
@@ -77,9 +80,22 @@
     tb.classList.toggle('is-away', open);
     if (open && motion) gsap.fromTo($$('.menu__list li', menu), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .8, stagger: .045, ease: 'expo.out' });
     if (open) { var first = $('a', menu); if (first) first.focus(); }
+    else if (restoreFocus) { menuBtn.focus(); }
   }
-  menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+  menuBtn.addEventListener('click', function () {
+    var willOpen = menuBtn.getAttribute('aria-expanded') !== 'true';
+    setMenu(willOpen, !willOpen);
+  });
+  d.addEventListener('keydown', function (e) {
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { setMenu(false, true); return; }
+    if (e.key === 'Tab') {
+      var focusables = [menuBtn].concat($$('a[href], button:not([disabled])', menu));
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   /* ------------------------------------------------------------------
      Buttons: fill grows from where the pointer enters
@@ -125,20 +141,27 @@
      Quote form -> WhatsApp
      ------------------------------------------------------------------ */
   var form = $('#quoteForm'), err = $('#qErr');
+  $$('#qName, #qPhone').forEach(function (input) {
+    input.addEventListener('input', function () {
+      input.classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+    });
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = $('#qName').value.trim(), biz = $('#qBiz').value.trim(), phone = $('#qPhone').value.trim();
     var trade = (form.querySelector('input[name="trade"]:checked') || {}).value || '';
     var plan = $('#qPlan').value;
-    $$('input', form).forEach(function (i) { i.classList.remove('is-invalid'); });
+    $$('input', form).forEach(function (i) { i.classList.remove('is-invalid'); i.removeAttribute('aria-invalid'); });
     var missing = [];
-    if (!name) { missing.push('your name'); $('#qName').classList.add('is-invalid'); }
-    if (phone.replace(/\D/g, '').length < 9) { missing.push('a phone number we can reach you on'); $('#qPhone').classList.add('is-invalid'); }
+    if (!name) { missing.push('your name'); $('#qName').classList.add('is-invalid'); $('#qName').setAttribute('aria-invalid', 'true'); }
+    if (phone.replace(/\D/g, '').length < 9) { missing.push('a phone number we can reach you on'); $('#qPhone').classList.add('is-invalid'); $('#qPhone').setAttribute('aria-invalid', 'true'); }
     if (missing.length) { err.textContent = 'Please add ' + missing.join(' and ') + '.'; form.querySelector('.is-invalid').focus(); return; }
     err.textContent = '';
     var lines = ["Hi ClearCut Web! I'd like a free website quote.", '', 'Name: ' + name];
     if (biz) lines.push('Business: ' + biz);
-    lines.push('Trade: ' + trade, 'Phone: ' + phone, 'Plan: ' + plan);
+    if (trade) lines.push('Trade: ' + trade);
+    lines.push('Phone: ' + phone, 'Plan: ' + plan);
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
     var btn = form.querySelector('button[type="submit"]'), label = $('.btn__text', btn);
     btn.classList.add('is-sent'); label.textContent = 'Opening WhatsApp…';
@@ -169,6 +192,13 @@
       gsap.fromTo('.drawing__block b', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .7, stagger: .07, ease: 'expo.out' });
     }
   }
+  selectTradeFromLink = function (key) {
+    if (!window.CCDrawings || window.CCDrawings.keys.indexOf(key) === -1) return;
+    userPicked = true;
+    showTrade(key, true);
+    var tab = $('#tab-' + key);
+    if (tab && tab.parentNode && window.innerWidth < 1000) tab.parentNode.scrollTo({ left: tab.offsetLeft - 20, behavior: 'smooth' });
+  };
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { userPicked = true; if (t.dataset.trade !== currentTrade) showTrade(t.dataset.trade, true); });
     t.addEventListener('keydown', function (e) {
@@ -220,7 +250,7 @@
      Title block, nav state, section tracking
      ------------------------------------------------------------------ */
   var sheets = $$('[data-sheet]'), tbCur = $('.tb__cur'), tbTitle = $('.tb__cur-title'), tbBar = $('.tb__bar span');
-  var navLinks = $$('.nav__links a'), nav = $('#nav');
+  var navLinks = $$('.nav__links a'), nav = $('#nav'), footerEl = $('.footer');
   var activeSheet = '01';
   function setSheet(sec) {
     var n = sec.dataset.sheet, t = sec.dataset.title;
@@ -234,6 +264,13 @@
       } });
     } else { tbCur.textContent = n; tbTitle.textContent = t; }
   }
+  function updateHudDock() {
+    var vh = window.innerHeight || 0;
+    var cRect = contactSec ? contactSec.getBoundingClientRect() : null;
+    var fRect = footerEl ? footerEl.getBoundingClientRect() : null;
+    var dock = (cRect && cRect.top < vh - 80 && cRect.bottom > 0) || (fRect && fRect.top < vh && fRect.bottom > 0);
+    tb.classList.toggle('is-docked', !!dock);
+  }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) setSheet(en.target); }); }, { rootMargin: '-45% 0px -54% 0px' });
     sheets.forEach(function (s) { io.observe(s); });
@@ -242,11 +279,12 @@
   function onScrollState(y, max) {
     if (y > lastY + 2 && y > 300) { tb.classList.add('is-tucked'); clearTimeout(tuckTimer); tuckTimer = setTimeout(function () { tb.classList.remove('is-tucked'); }, 900); }
     else if (y < lastY - 2) tb.classList.remove('is-tucked');
-    nav.classList.toggle('is-solid', y > 40);
+    nav.classList.toggle('is-solid', y > 10);
     if (menu.hidden) nav.classList.toggle('is-hidden', y > lastY + 2 && y > 500);
     if (y < lastY - 2) nav.classList.remove('is-hidden');
     lastY = y;
     tbBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    updateHudDock();
     recheckCursor();
   }
   if (hasGSAP && motion) {
@@ -254,14 +292,21 @@
   } else {
     window.addEventListener('scroll', function () { onScrollState(window.scrollY, d.documentElement.scrollHeight - window.innerHeight); }, { passive: true });
   }
+  updateHudDock();
+  window.addEventListener('resize', updateHudDock, { passive: true });
   nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
-  tb.addEventListener('focusin', function () { tb.classList.remove('is-tucked'); });
+  tb.addEventListener('focusin', function () { tb.classList.remove('is-tucked'); tb.classList.remove('is-docked'); });
 
   /* ------------------------------------------------------------------
      Custom cursor (survey crosshair with page coordinates)
      ------------------------------------------------------------------ */
   if (fine && motion) {
-    root.classList.add('has-cursor');
+    var fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+    function syncCursorMode() { root.classList.toggle('has-cursor', fineMQ.matches && window.innerWidth >= 1024); }
+    syncCursorMode();
+    if (fineMQ.addEventListener) fineMQ.addEventListener('change', syncCursorMode);
+    window.addEventListener('resize', syncCursorMode, { passive: true });
+    window.addEventListener('touchstart', function () { root.classList.remove('has-cursor'); }, { passive: true });
     var cur = $('.cursor'), label = $('.cursor__label'), xy = $('.cursor__xy');
     var cx = gsap.quickTo(cur, 'x', { duration: .18, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: .18, ease: 'power3' });
     var lastT = null, lastPX = -1, lastPY = -1;
@@ -279,6 +324,7 @@
     }
     recheckCursor = function () { if (lastPX < 0) return; inspect(d.elementFromPoint(lastPX, lastPY)); };
     window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') { root.classList.remove('has-cursor'); return; }
       cx(e.clientX); cy(e.clientY); lastPX = e.clientX; lastPY = e.clientY;
       var sy = smoother ? smoother.scrollTop() : window.scrollY;
       xy.textContent = 'X ' + pad(Math.round(e.clientX), 4) + ' · Y ' + pad(Math.round(e.clientY + sy), 5);
@@ -289,10 +335,14 @@
     d.addEventListener('mouseleave', function () { gsap.to(cur, { opacity: 0, duration: .2 }); });
     d.addEventListener('mouseenter', function () { gsap.to(cur, { opacity: 1, duration: .2 }); });
 
-    // Magnetic buttons
+    // Magnetic buttons (clamped so wide block buttons never dodge pointer clicks)
     $$('[data-magnetic]').forEach(function (el) {
-      var mx = gsap.quickTo(el, 'x', { duration: .6, ease: 'power3' }), my = gsap.quickTo(el, 'y', { duration: .6, ease: 'power3' });
-      el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .2); my((e.clientY - r.top - r.height / 2) * .3); });
+      var mx = gsap.quickTo(el, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(el, 'y', { duration: .5, ease: 'power3' });
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        mx(gsap.utils.clamp(-10, 10, (e.clientX - r.left - r.width / 2) * .15));
+        my(gsap.utils.clamp(-6, 6, (e.clientY - r.top - r.height / 2) * .2));
+      });
       el.addEventListener('pointerleave', function () { mx(0); my(0); });
     });
   }
@@ -415,11 +465,12 @@
       .to(['.cw--a', '.cw--b'], { x: 0, y: 0, duration: .9, ease: 'elastic.out(1, .45)' }, at + .62);
     return tl;
   }
-  slice(intro, 2.45);
-  intro.from('.hero__foot > *', { y: 30, opacity: 0, duration: 1.1, stagger: .1 }, 1.3);
+  slice(intro, 2.15);
+  intro.from('.hero__foot > *', { y: 24, opacity: 0, duration: .85, stagger: .08 }, .45);
   var cutword = $('.cutword');
   if (fine) cutword.addEventListener('pointerenter', function () { if (!intro.isActive()) slice(gsap.timeline(), 0); });
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { dims.forEach(function (dm) { $('.dim__label', dm).textContent = spaced(dimWidth(dm)) + ' px'; }); }, 150); });
+  function syncDims() { dims.forEach(function (dm) { $('.dim__label', dm).textContent = spaced(dimWidth(dm)) + ' px'; }); }
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(syncDims, 150); });
 
   /* ---- Band marquee with velocity ---- */
   $$('.band__row').forEach(function (row, i) {
@@ -445,7 +496,7 @@
       SplitText.create(el, {
         type: 'lines', mask: 'lines', linesClass: 'split-line', autoSplit: true,
         onSplit: function (self) {
-          return gsap.from(self.lines, { yPercent: 108, duration: 1.25, stagger: .09, ease: ease, scrollTrigger: { trigger: el, start: 'top 86%', once: true } });
+          return gsap.from(self.lines, { yPercent: 108, duration: 1.05, stagger: .08, ease: ease, scrollTrigger: { trigger: el, start: 'top 92%', once: true, fastScrollEnd: true } });
         }
       });
     });
@@ -466,35 +517,45 @@
       } else if (ch.nodeType === 1 && !ch.classList.contains('chip') && !ch.classList.contains('sr-only')) wrapWords(ch);
     });
   })(brief);
-  gsap.fromTo($$('.word, .chip', brief), { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: brief, start: 'top 78%', end: 'bottom 48%', scrub: .6 } });
+  gsap.fromTo($$('.word, .chip', brief), { opacity: .22 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: brief, start: 'top 82%', end: 'bottom 48%', scrub: .6 } });
   var chipTyped = $('.chip__typed', brief), chipText = chipTyped.textContent;
   chipTyped.textContent = '';
-  ScrollTrigger.create({ trigger: $('.chip', brief), start: 'top 72%', once: true, onEnter: function () { typeInto(chipTyped, chipText, true); } });
-  gsap.from($('.chip', brief), { scale: .7, rotate: -4, duration: 1, ease: 'elastic.out(1, .5)', scrollTrigger: { trigger: $('.chip', brief), start: 'top 72%', once: true } });
+  ScrollTrigger.create({
+    trigger: $('.chip', brief), start: 'top 80%', once: true,
+    onEnter: function () { typeInto(chipTyped, chipText, true); },
+    onLeave: function () { chipTyped.textContent = chipText; }
+  });
+  gsap.from($('.chip', brief), { scale: .7, rotate: -4, duration: 1, ease: 'elastic.out(1, .5)', scrollTrigger: { trigger: $('.chip', brief), start: 'top 80%', once: true, fastScrollEnd: true } });
 
   /* ---- Counters ---- */
   $$('[data-count]').forEach(function (el) {
     var end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), o = { v: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () {
-      gsap.fromTo(o, { v: 0 }, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: function () { el.textContent = o.v.toFixed(dec); } });
-    } });
+    ScrollTrigger.create({
+      trigger: el, start: 'top 92%', once: true,
+      onEnter: function () { gsap.fromTo(o, { v: 0 }, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: function () { el.textContent = o.v.toFixed(dec); } }); },
+      onLeave: function () { el.textContent = end.toFixed(dec); }
+    });
   });
 
   /* ---- Generic reveals ---- */
-  ['.fact', '.boq__row', '.project__meta', '.plan', '.acc', '.contact__lines li', '.footer__col', '.trade-info__row', '.sec-intro .lead', '.quote__side', '.accept', '.drawing'].forEach(function (sel) {
+  function revealBatch(b) { gsap.to(b, { y: 0, opacity: 1, duration: .95, stagger: .06, ease: ease, overwrite: true }); }
+  var revealSels = ['.fact', '.boq__row', '.project__meta', '.plan', '.acc', '.contact__lines li', '.footer__col', '.trade-info__row', '.sec-intro .lead', '.quote__side', '.accept', '.drawing'];
+  var revealEls = [];
+  revealSels.forEach(function (sel) {
     var els = $$(sel); if (!els.length) return;
-    gsap.set(els, { y: 40, opacity: 0 });
-    ScrollTrigger.batch(els, { start: 'top 90%', once: true, onEnter: function (b) { gsap.to(b, { y: 0, opacity: 1, duration: 1.1, stagger: .08, ease: ease, overwrite: true }); } });
+    revealEls = revealEls.concat(els);
+    gsap.set(els, { y: 36, opacity: 0 });
+    ScrollTrigger.batch(els, { start: 'top 94%', once: true, onEnter: revealBatch, onEnterBack: revealBatch, onLeave: revealBatch });
   });
-  gsap.from('.trade-tab', { x: -20, opacity: 0, duration: .8, stagger: .05, ease: ease, scrollTrigger: { trigger: '.trades__tabs', start: 'top 85%', once: true } });
+  gsap.from('.trade-tab', { x: -20, opacity: 0, duration: .8, stagger: .05, ease: ease, scrollTrigger: { trigger: '.trades__tabs', start: 'top 92%', once: true, fastScrollEnd: true } });
   $$('.sheet-head').forEach(function (h) {
     if (h.closest('.hero')) return;
-    gsap.from(h.children, { y: 12, opacity: 0, duration: .8, stagger: .08, ease: ease, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+    gsap.from(h.children, { y: 12, opacity: 0, duration: .8, stagger: .08, ease: ease, scrollTrigger: { trigger: h, start: 'top 94%', once: true, fastScrollEnd: true } });
   });
 
   /* ---- Work: frames open like a cut ---- */
   $$('.project__frame, .plot').forEach(function (f) {
-    gsap.fromTo(f, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 85%', once: true } });
+    gsap.fromTo(f, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.25, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 92%', once: true, fastScrollEnd: true } });
   });
   $$('.pm').forEach(function (pm) {
     gsap.fromTo(pm, { yPercent: 12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: pm.parentNode, start: 'top bottom', end: 'bottom 40%', scrub: true } });
@@ -504,7 +565,7 @@
   gsap.fromTo('.doc', { rotate: -2.4, y: 80 }, { rotate: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.doc', start: 'top 100%', end: 'top 40%', scrub: .8 } });
   gsap.fromTo('.stamp', { scale: 2.8, opacity: 0, rotate: -50 }, {
     scale: 1, opacity: .88, rotate: -14, duration: .5, ease: 'power4.in',
-    scrollTrigger: { trigger: '.plan--rec', start: 'top 62%', once: true },
+    scrollTrigger: { trigger: '.plan--rec', start: 'top 72%', once: true, fastScrollEnd: true },
     onComplete: function () { gsap.fromTo('.plan--rec', { x: -3 }, { x: 0, duration: .5, ease: 'elastic.out(1, .25)' }); }
   });
 
@@ -521,12 +582,24 @@
     return function () { st.kill(); tl.progress(1).kill(); };
   });
 
+  /* ---- Notes: emulate sticky FAQ intro inside ScrollSmoother ---- */
+  if (smoother) {
+    mm.add('(min-width: 1000px)', function () {
+      var st = ScrollTrigger.create({
+        trigger: '.notes__intro', start: 'top 116px',
+        endTrigger: '.notes__grid', end: 'bottom bottom',
+        pin: true, pinSpacing: false, invalidateOnRefresh: true
+      });
+      return function () { st.kill(); };
+    });
+  }
+
   /* ---- Footer: letters get heavier near the pointer ---- */
   var word = $('.footer__word');
   if (word) {
     word.innerHTML = word.textContent.split('').map(function (ch) { return '<span class="fl">' + ch + '</span>'; }).join('');
     var letters = $$('.fl', word);
-    gsap.from(letters, { yPercent: 70, opacity: 0, duration: 1.3, stagger: .05, ease: ease, scrollTrigger: { trigger: word, start: 'top 95%', once: true } });
+    gsap.from(letters, { yPercent: 70, opacity: 0, duration: 1.15, stagger: .05, ease: ease, scrollTrigger: { trigger: word, start: 'top 96%', once: true, fastScrollEnd: true } });
     if (fine) {
       var mix = gsap.utils.interpolate('#EDF2EE', '#10B981');
       var footer = $('.footer');
@@ -541,10 +614,37 @@
     }
   }
 
+  /* ---- Safety net: ensure elements jumped into view programmatically never stay hidden ---- */
+  if ('IntersectionObserver' in window) {
+    var safeIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var t = en.target;
+        safeIO.unobserve(t);
+        if (t.matches('[data-split]')) {
+          var lines = $$('.split-line', t);
+          if (lines.length) gsap.to(lines, { yPercent: 0, opacity: 1, duration: .7, ease: ease, overwrite: true });
+        } else if (t.matches('.project__frame, .plot')) {
+          gsap.to(t, { clipPath: 'inset(0 0 0% 0)', duration: .8, ease: 'expo.out', overwrite: true });
+        } else if (t.matches('.sheet-head')) {
+          gsap.to(t.children, { y: 0, opacity: 1, duration: .6, ease: ease, overwrite: true });
+        } else {
+          gsap.to(t, { x: 0, y: 0, opacity: 1, duration: .65, ease: ease, overwrite: true });
+        }
+      });
+    }, { rootMargin: '60px 0px 60px 0px', threshold: 0.01 });
+    revealEls
+      .concat($$('[data-split], .project__frame, .plot, .trade-tab'))
+      .concat($$('.sheet-head').filter(function (h) { return !h.closest('.hero'); }))
+      .forEach(function (el) { safeIO.observe(el); });
+  }
+
   /* ---- Housekeeping ---- */
-  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { ScrollTrigger.refresh(); dims.forEach(function (dm) { if (!intro.isActive()) $('.dim__label', dm).textContent = spaced(dimWidth(dm)) + ' px'; }); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { ScrollTrigger.refresh(); syncDims(); updateHudDock(); });
   window.addEventListener('load', function () {
     ScrollTrigger.refresh();
+    syncDims();
+    updateHudDock();
     if (location.hash && location.hash.length > 1) setTimeout(function () { goTo(location.hash); }, 300);
   });
 })();
